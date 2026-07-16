@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useWords } from '../composables/useWords'
 import { useSettings } from '../composables/useSettings'
 import { useQuiz } from '../composables/useQuiz'
@@ -74,6 +74,14 @@ const pool = computed(() =>
 )
 
 const isCloze = computed(() => settings.value.quizType === 'cloze')
+
+// Auto-play the word when a listening question appears (quiz start and each 次へ).
+watch(
+  () => (phase.value === 'play' && !showFeedback.value ? current.value : null),
+  (q) => {
+    if (q?.type === 'listening') speak(q.word.word)
+  },
+)
 
 // For cloze, only words whose example contains them are usable.
 const effectivePool = computed(() =>
@@ -215,10 +223,18 @@ const countOptions: Settings['quizCount'][] = [10, 20, 50, 'all']
             :class="{ active: settings.quizType === 'cloze' }"
             @click="settings.quizType = 'cloze'"
           >穴埋め</button>
+          <button
+            type="button"
+            class="chip toggle"
+            :class="{ active: settings.quizType === 'listening' }"
+            :disabled="!speechSupported"
+            :title="speechSupported ? undefined : 'このブラウザは音声合成に対応していません'"
+            @click="settings.quizType = 'listening'"
+          >リスニング</button>
         </div>
       </div>
 
-      <div v-if="!isCloze" class="toolbar" style="padding-top:0">
+      <div v-if="settings.quizType === 'meaning'" class="toolbar" style="padding-top:0">
         <div class="group">
           <label>方向:</label>
           <button
@@ -306,16 +322,23 @@ const countOptions: Settings['quizCount'][] = [10, 20, 50, 'all']
       </div>
 
       <p v-if="current.type === 'cloze'" class="cloze-caption">( ⬚ ) に入る言葉は？</p>
+      <p v-else-if="current.type === 'listening'" class="cloze-caption">音声を聞いて意味を選んでください</p>
       <div
         class="quiz-prompt"
         :class="{ ko: current.type !== 'cloze' && current.direction === 'ko-ja', cloze: current.type === 'cloze' }"
       >
-        {{ current.prompt }}
-        <button
-          v-if="speechSupported && current.type !== 'cloze' && current.direction === 'ko-ja'"
-          class="speak-btn"
-          @click="speak(current.prompt)"
-        >♪</button>
+        <!-- Listening hides the word until answered; the reveal falls through to the normal branch. -->
+        <template v-if="current.type === 'listening' && !showFeedback">
+          <button class="listen-btn" @click="speak(current.word.word)">🔊 もう一度聞く</button>
+        </template>
+        <template v-else>
+          {{ current.prompt }}
+          <button
+            v-if="speechSupported && current.type !== 'cloze' && current.direction === 'ko-ja'"
+            class="speak-btn"
+            @click="speak(current.word.word)"
+          >♪</button>
+        </template>
       </div>
 
       <div class="quiz-choices">

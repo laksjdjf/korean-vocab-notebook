@@ -521,6 +521,18 @@ table.wordtable th {
 .speak-btn:hover { background: var(--accent-soft); }
 .speak-btn:disabled { opacity: .4; cursor: not-allowed; }
 
+.listen-btn {
+  font-size: 18px;
+  font-weight: 600;
+  padding: 14px 28px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+.listen-btn:hover { background: var(--accent); color: #fff; }
+
 /* SRS / 統計 */
 .srs-card {
   border-color: var(--accent);

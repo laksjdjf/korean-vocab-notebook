@@ -15,6 +15,8 @@ export type Word = {
 
 export type QuizDirection = 'ko-ja' | 'ja-ko'
 
+export type QuizType = 'meaning' | 'cloze' | 'listening'
+
 export type QuizResult = {
   wordId: string
   correct: boolean
@@ -39,7 +41,7 @@ export type RedactKey = 'word' | 'meaning' | 'example'
 
 export type Settings = {
   redactedColumns: RedactKey[]
-  quizType: 'meaning' | 'cloze'
+  quizType: QuizType
   quizDirection: QuizDirection | 'mixed'
   quizCount: 10 | 20 | 50 | 'all'
   prioritizeWeak: boolean
