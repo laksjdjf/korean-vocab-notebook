@@ -30,6 +30,12 @@ function startReview() {
     count: settings.value.quizCount,
     prioritizeWeak: false,
   })
+  // Cloze filters out words without a verbatim example; all due words may drop out.
+  if (total.value === 0) {
+    restart()
+    alert('穴埋めで出題できる復習対象がありません。出題形式を「意味」にしてください。')
+    return
+  }
   picked.value = null
   showFeedback.value = false
   phase.value = 'play'
