@@ -23,6 +23,7 @@ export const ENDINGS: Ending[] = [
   { id: 'asseoyo', label: '〜았/었어요', gloss: '〜しました・〜でした', group: 'a', kind: { type: 'past', tail: '어요' } },
   { id: 'aseo', label: '〜아/어서', gloss: '〜して・〜ので', group: 'a', kind: { type: 'a', tail: '서' } },
   { id: 'ado-dwaeyo', label: '〜아/어도 돼요', gloss: '〜してもいいです', group: 'a', kind: { type: 'a', tail: '도 돼요' }, verbOnly: true },
+  { id: 'aya-haeyo', label: '〜아/어야 해요', gloss: '〜しなければなりません', group: 'a', kind: { type: 'a', tail: '야 해요' }, verbOnly: true },
   { id: 'a-juseyo', label: '〜아/어 주세요', gloss: '〜してください（依頼）', group: 'a', kind: { type: 'a', tail: ' 주세요' }, verbOnly: true },
   { id: 'a-boseyo', label: '〜아/어 보세요', gloss: '〜してみてください', group: 'a', kind: { type: 'a', tail: ' 보세요' }, verbOnly: true },
 ]
