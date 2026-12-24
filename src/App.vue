@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { defineAsyncComponent, ref } from 'vue'
 import ListView from './views/ListView.vue'
 import QuizView from './views/QuizView.vue'
 import EditView from './views/EditView.vue'
 import StatsView from './views/StatsView.vue'
 
-type Tab = 'list' | 'quiz' | 'stats' | 'edit'
+// 教科書は本文データが大きいので、タブを開いたときに読み込む
+const TextbookView = defineAsyncComponent(() => import('./views/TextbookView.vue'))
+
+type Tab = 'list' | 'quiz' | 'textbook' | 'stats' | 'edit'
 const tab = ref<Tab>('list')
 </script>
 
@@ -16,6 +19,7 @@ const tab = ref<Tab>('list')
       <nav class="tabs">
         <button :class="{ active: tab === 'list' }" @click="tab = 'list'">一覧</button>
         <button :class="{ active: tab === 'quiz' }" @click="tab = 'quiz'">クイズ</button>
+        <button :class="{ active: tab === 'textbook' }" @click="tab = 'textbook'">教科書</button>
         <button :class="{ active: tab === 'stats' }" @click="tab = 'stats'">統計</button>
         <button :class="{ active: tab === 'edit' }" @click="tab = 'edit'">編集</button>
       </nav>
@@ -24,6 +28,7 @@ const tab = ref<Tab>('list')
     <main>
       <ListView v-if="tab === 'list'" />
       <QuizView v-else-if="tab === 'quiz'" />
+      <TextbookView v-else-if="tab === 'textbook'" />
       <StatsView v-else-if="tab === 'stats'" @navigate="tab = $event" />
       <EditView v-else />
     </main>
