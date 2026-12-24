@@ -63,6 +63,21 @@ function compose(cho: number, jung: number, jong: number): string {
   return String.fromCharCode(SYLLABLE_BASE + (cho * 21 + jung) * 28 + jong)
 }
 
+export type Syllable = { cho: string; jung: string; jong: string }
+
+/** ハングル1音節を初声・中声・終声に分ける。音節でなければ undefined。 */
+export function splitSyllable(ch: string): Syllable | undefined {
+  const code = ch.charCodeAt(0)
+  if (ch.length !== 1 || code < SYLLABLE_BASE || code > SYLLABLE_LAST) return undefined
+  const offset = code - SYLLABLE_BASE
+  return { cho: CHO[Math.floor(offset / 588)], jung: JUNG[Math.floor((offset % 588) / 28)], jong: JONG[offset % 28] }
+}
+
+/** 初声・中声・終声から1音節を組み立てる。 */
+export function joinSyllable(cho: string, jung: string, jong = ''): string {
+  return compose(CHO.indexOf(cho), JUNG.indexOf(jung), JONG.indexOf(jong))
+}
+
 function parts(jamo: string): string[] {
   return COMPOUND[jamo] ?? [jamo]
 }
